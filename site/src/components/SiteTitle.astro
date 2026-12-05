@@ -74,9 +74,12 @@ const mobileLinks = [
 
 const here = Astro.url.pathname;
 const isActive = (m) => !!m && here.startsWith(m);
+// The <Fragment> around the wordmark is needed: with a component as the
+// template's first node, Astro's compiler drops the closing </tucca-nav>, and
+// the splash-page Menu below then renders inside the top nav, hidden on phones.
 ---
 
-<Default {...Astro.props}><slot /></Default>
+<Fragment><Default {...Astro.props}><slot /></Default></Fragment>
 
 <tucca-nav class="tucca-topnav" aria-label="Primary">
   {dropdowns.map((d) => (
